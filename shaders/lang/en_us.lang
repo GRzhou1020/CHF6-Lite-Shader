@@ -1,0 +1,76 @@
+option.UNDERWATER_AMBIENT=Underwater ambient
+option.UNDERWATER_AMBIENT.comment=Extra ambient light applied while the camera is underwater, so shadowed surfaces stay readable.
+option.AMBIENT_BASE=Base ambient light
+option.AMBIENT_BASE.comment=Minimum light handed to surfaces that have no other light source. Raises night and cave visibility. Tiny values already make a big difference.
+option.BLOCK_LIGHT=Block light brightness
+option.BLOCK_LIGHT.comment=Brightness of torches, lava, glowstone and other block light sources.
+option.BLOCK_LIGHT_R=Block light red
+option.BLOCK_LIGHT_R.comment=Red component of the block light color (torches, lava, glowstone...).
+option.BLOCK_LIGHT_G=Block light green
+option.BLOCK_LIGHT_G.comment=Green component.
+option.BLOCK_LIGHT_B=Block light blue
+option.BLOCK_LIGHT_B.comment=Blue component.
+option.HAND_LIGHT=Held light brightness
+option.HAND_LIGHT.comment=Brightness of the light emitted while holding a light source. 0 turns it off.
+option.HAND_LIGHT_R=Held light red
+option.HAND_LIGHT_R.comment=Red component of the held light color.
+option.HAND_LIGHT_G=Held light green
+option.HAND_LIGHT_G.comment=Green component.
+option.HAND_LIGHT_B=Held light blue
+option.HAND_LIGHT_B.comment=Blue component.
+option.WAVY_STUFF=Waving vegetation
+option.WAVY_STUFF.comment=Plants, leaves and crops sway in the wind. Turn off for a small FPS gain.
+option.GODRAYS_STRENGTH=Godrays strength
+option.GODRAYS_STRENGTH.comment=Brightness of the light shafts coming from the sun. Set to 0 to disable.
+option.GODRAYS_QUALITY=Godrays quality
+
+value.GODRAYS_QUALITY.0=Low
+value.GODRAYS_QUALITY.1=Medium
+value.GODRAYS_QUALITY.2=High
+
+option.GODRAYS_QUALITY.comment=Low: 1/16 screen, 8 samples. Medium: original Lite (1/16, 13). High: close to Extreme (1/4 screen, 23 samples, about 7x the cost).
+option.GODRAYS_LENGTH=Godrays length
+option.GODRAYS_LENGTH.comment=How far the shafts stretch from the sun across the screen.
+option.GLINT_STRENGTH=Enchantment glint strength
+option.GLINT_STRENGTH.comment=Brightness of the glint on enchanted items and armor. Default is 0.25; lower it further if it still feels too strong.
+option.UNDERWATER_FOG=Underwater fog density
+option.UNDERWATER_FOG.comment=Higher makes the water murkier with shorter visibility, lower makes it clearer. 1.0 is roughly a 40 block falloff.
+option.SUN_GLOW=Sun glow
+option.SUN_GLOW.comment=Brightness of the glow around the sun. 1.0 is the original value; the default is already turned down to 0.5.
+option.LENS_FLARE=Lens flare
+option.LENS_FLARE.comment=Screen-space lens flare while the sun is on screen (Chocapic13's original implementation). Only evaluated when the sun is visible; fairly expensive, turn it off if you need the frames.
+option.LENS_FLARE_STRENGTH=Lens flare strength
+option.LENS_FLARE_STRENGTH.comment=How strong the flare is. 1.0 roughly matches Chocapic13 Extreme, 0 equals off.
+option.VIGNETTE=Vignette
+option.VIGNETTE.comment=Darkens the corners of the screen.
+option.VIGNETTE_STRENGTH=Vignette strength
+option.VIGNETTE_STRENGTH.comment=How strong the corner darkening is. 1.0 is the original look.
+option.shadowMapResolution=Shadow resolution
+option.shadowDistance=Shadow distance
+option.shadowDistance.comment=How far shadows reach. The menu shows chunks, 1 chunk = 16 blocks. Higher covers more terrain, but each shadow texel gets larger.
+option.shadowMapResolution.comment=Size of the shadow map texture. Higher is sharper but costs VRAM and fill rate.
+option.UNDERWATERFIX=Underwater FOV fix (legacy)
+option.UNDERWATERFIX.comment=Compensates the field of view while the camera is underwater. It misbehaves on recent Minecraft versions, so it is off by default - only enable it on old versions.
+
+value.VIGNETTE_STRENGTH.0.5=Very weak
+value.VIGNETTE_STRENGTH.0.75=Weak
+value.VIGNETTE_STRENGTH.1.0=Default
+value.VIGNETTE_STRENGTH.1.5=Strong
+value.VIGNETTE_STRENGTH.2.0=Very strong
+value.shadowMapResolution.512=512 (very low)
+value.shadowMapResolution.1024=1024 (default)
+value.shadowMapResolution.2048=2048 (high)
+value.shadowMapResolution.4096=4096 (very high)
+
+suffix.shadowDistance=
+
+screen.VISUALS=Visuals
+screen.LIGHTS=Lights
+screen.SHADOWS=Shadows
+screen.TERRAIN=Terrain
+screen.FIXES=Compatibility
+
+profile.comment=Low: no plants waving, lowest shadow quality. Medium: the original look. High: higher quality of shadows and godrays. Cinematic: strong lens flare and vignette and highest shadow quality.
+
+option.PACK_INFO=Credits
+option.PACK_INFO.comment=Pack: [High Version Optimised] CHF6 Lite v1.0 (Chocapic13's Shaders Edit) | Original author: Chocapic13 (Chocapic13' Shaders, V6 Lite) | Modified by: Bilibili @有点菜的周某 uid: 660771433 | It is very common to meet some issues... | Follows Chocapic13's sharing rules: keep the header, no monetising, clear credit | Thanks: MakeUp Ultra Fast (BlockID, LGPL-3.0)

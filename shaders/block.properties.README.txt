@@ -1,0 +1,94 @@
+block.properties 说明（这个 txt 不会被光影加载，随包附带只为方便查阅）
+================================================================================
+
+为什么 block.properties 里一行注释都没有
+--------------------------------------------------------------------------------
+block.properties 在 Iris / OptiFine 里会先经过 C 预处理器（JCPP），而 JCPP 把每一行
+以 # 开头的内容都当成预处理器指令：
+  - 写中文注释  -> LexerException: Bad token
+  - 写英文注释  -> Unknown preprocessor directive
+一旦预处理失败，整张映射表会被丢弃，mc_Entity.x 全部回落为 0，
+表现就是"所有依赖方块 ID 的特效集体失效"。（这个坑已经踩过，日志见 latest.log）
+
+所以：block.properties 只放 block.xx=... 这一种行，注释全部放在本文件里。
+想临时关掉某一项，直接删掉那一行，不要用 # 注释掉。
+
+
+映射表（按当前文件顺序）
+--------------------------------------------------------------------------------
+ID 8    water
+        水。gbuffers_water.vsh 把 ambientNdotL.a 设为 1.0，随后
+        gbuffers_water.fsh 做波浪法线、水色混合、alpha=0.11；
+        shadow.vsh 也用它把水排除出 shadowcolor。
+
+ID 79   ice / packed_ice / blue_ice / frosted_ice
+        冰。ambientNdotL.a = 0.5，final.fsh 里走反射但不做波浪。
+
+ID 18   oak/spruce/birch/jungle/mangrove/cherry/azalea/flowering_azalea/pale_oak leaves
+        tall_grass:half=upper / large_fern:half=upper
+        树叶走 wavy2：整块摆动 + 平光。
+        高草丛上半截也在这里 -> 整块摆（含它的底边）。
+
+ID 161  acacia_leaves / dark_oak_leaves
+        同为 wavy2。
+
+ID 31   short_grass / grass / fern
+        tall_grass:half=lower / large_fern:half=lower
+        矮植物走 wavy1：只有贴图上半部的顶点（格的顶边）摆动，底边钉住。
+        高草丛下半截在这里 -> 底边钉地、顶边（接缝处）跟着摆。
+
+        上下两格的分工：
+          下半截 底边（地面）  不动
+          下半截 顶边（接缝）  摆动（wavy1 的顶边）
+          上半截 底边（接缝）  摆动（wavy2 整块）
+          上半截 顶边          摆动
+        接缝两侧都在动且位移连续（wavy2 的世界坐标函数在接缝处取值相同），
+        所以不会撕开；整体观感是"根部扎住、上半截飘"。这是当前采用的效果。
+
+ID 37   dandelion
+ID 38   poppy 及各种单格小花（兰花/郁金香/矢车菊/铃兰/凋灵玫瑰/火把花等）
+ID 59   wheat
+        均为 wavy1 + 平光。
+
+ID 175  sunflower / lilac / rose_bush / peony / pitcher_plant
+        只做平光，不摆动（两格高的花整颗摆会像在点头）。
+
+ID 141  carrots
+ID 142  potatoes
+ID 106  vine
+        平光。
+
+ID 50   torch / wall_torch / soul_torch / soul_wall_torch
+ID 76   redstone_torch / redstone_wall_torch
+ID 89   glowstone / sea_lantern / shroomlight / jack_o_lantern / lantern /
+        soul_lantern / 三种 froglight
+        emissive：color 强制为 1.0，去掉 AO 压暗。
+
+
+关于 minecraft:grass
+--------------------------------------------------------------------------------
+ID 31 里同时列了 short_grass 和 grass。
+  - 1.20.3+（含 26.3）叫 short_grass，grass 会被 Iris 静默忽略
+  - 1.20.2 及更早叫 grass，short_grass 不存在
+两条并列可以让这个包跨版本通用，不需要再改。
+
+
+故意没有映射的东西
+--------------------------------------------------------------------------------
+62  燃烧中的熔炉
+    shader 里属于 emissive，但现代 MC 的点燃/未点燃是同一个 furnace 方块的
+    blockstate，block.properties 区分不了状态。映射了会让没点火的熔炉也全亮。
+
+111 睡莲
+    shader 定义了 ENTITY_LILYPAD，但 terrain.vsh / shadow.vsh 从没拿它做比较。
+
+10 / 11 / 51  岩浆与火
+    同样只有 #define，没有实际判断。
+
+
+排查提示
+--------------------------------------------------------------------------------
+* 光影加载后看 latest.log：出现 "Properties pre-processing failed" 就说明
+  这个文件又被写入了 # 开头的内容或非 ASCII 字符。
+* 出现某方块名不存在时 Iris 一般静默忽略，不影响其它条目。
+* 判定是否生效最快的办法：砍一株高草丛看上半截是否摆；或看水面是否有波浪。

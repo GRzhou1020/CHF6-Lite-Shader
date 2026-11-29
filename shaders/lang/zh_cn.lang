@@ -1,0 +1,87 @@
+option.UNDERWATER_AMBIENT=水下环境光
+option.UNDERWATER_AMBIENT.comment=在水下时额外补的一层环境光，让阴影面不至于糊成一片。
+option.AMBIENT_BASE=基础环境光
+option.AMBIENT_BASE.comment=给没有任何光源的表面一个最低亮度，用来提升夜晚和洞穴的能见度。数值很小就已经很明显。
+option.BLOCK_LIGHT=方块光源亮度
+option.BLOCK_LIGHT.comment=火把、熔岩、荧石等方块光源的亮度。
+option.BLOCK_LIGHT_R=方块光源 红
+option.BLOCK_LIGHT_R.comment=方块光源（火把、岩浆、荧石等）颜色的红色分量。三个分量共同决定色调，例如偏暖就红高蓝低。
+option.BLOCK_LIGHT_G=方块光源 绿
+option.BLOCK_LIGHT_G.comment=绿色分量。
+option.BLOCK_LIGHT_B=方块光源 蓝
+option.BLOCK_LIGHT_B.comment=蓝色分量。
+option.HAND_LIGHT=手持光源亮度
+option.HAND_LIGHT.comment=手持发光物品时周围被照亮的强度。设为 0 关闭。
+option.HAND_LIGHT_R=手持光源 红
+option.HAND_LIGHT_R.comment=手持光源（举着火把时的近身照明）颜色的红色分量。
+option.HAND_LIGHT_G=手持光源 绿
+option.HAND_LIGHT_G.comment=绿色分量。
+option.HAND_LIGHT_B=手持光源 蓝
+option.HAND_LIGHT_B.comment=蓝色分量。
+option.WAVY_STUFF=植被摆动
+option.WAVY_STUFF.comment=植物、树叶和作物随风摆动。关闭可小幅提升帧数。
+option.GODRAYS_STRENGTH=体积光强度
+option.GODRAYS_STRENGTH.comment=太阳从缝隙/云层间射出的光束强度。设为 0 关闭。
+option.GODRAYS_QUALITY=体积光质量
+
+value.GODRAYS_QUALITY.0=低
+value.GODRAYS_QUALITY.1=中
+value.GODRAYS_QUALITY.2=高
+
+option.GODRAYS_QUALITY.comment=低=省性能（1/16 屏，8 次采样）；中=原版 Lite（1/16 屏，13 次）；高=接近 Extreme（1/4 屏，23 次，代价约 7 倍）。
+option.GODRAYS_LENGTH=体积光长度
+option.GODRAYS_LENGTH.comment=光束从太阳向画面内拉伸的长度，越大越绵长。
+option.GLINT_STRENGTH=附魔光效强度
+option.GLINT_STRENGTH.comment=附魔物品/盔甲上光泽的亮度。默认 0.25，嫌亮可继续调低。
+option.UNDERWATER_FOG=水下雾浓度
+option.UNDERWATER_FOG.comment=越大水下越浑浊、看得越近；越小越清澈。1.0 约等于 40 格的能见度。
+option.SUN_GLOW=太阳光晕
+option.SUN_GLOW.comment=太阳周围的亮光强度。1.0 为原版强度，默认已调低到 0.5。
+option.LENS_FLARE=镜头光晕
+option.LENS_FLARE.comment=太阳在画面内时叠加的镜头光晕（Chocapic13 原版实现）。仅在太阳可见时计算，较为吃性能，不喜欢可关闭。
+option.LENS_FLARE_STRENGTH=镜头光晕强度
+option.LENS_FLARE_STRENGTH.comment=光晕的浓淡。1.0 约等于 Chocapic13 Extreme 的强度，0 等同关闭。
+option.VIGNETTE=暗角
+option.VIGNETTE.comment=压暗画面四周。
+option.VIGNETTE_STRENGTH=暗角强度
+option.VIGNETTE_STRENGTH.comment=四周压暗的程度。1.0 为原始效果。
+option.shadowMapResolution=阴影分辨率
+option.shadowDistance=阴影距离
+option.shadowDistance.comment=阴影覆盖范围。菜单里显示的是区块数，1 区块 = 16 格。越大覆盖越广，但单个阴影纹素更大、边缘更糊。
+option.shadowMapResolution.comment=阴影贴图的尺寸。越高越锐利，但更吃显存与填充率。
+option.UNDERWATERFIX=水下 FOV 修正（旧版兼容）
+option.UNDERWATERFIX.comment=潜水时对视野范围做补偿。在新版本 Minecraft 上会引发画面异常，因此默认关闭；仅在旧版本或排查问题时开启。
+
+value.VIGNETTE_STRENGTH.0.5=很弱
+value.VIGNETTE_STRENGTH.0.75=较弱
+value.VIGNETTE_STRENGTH.1.0=默认
+value.VIGNETTE_STRENGTH.1.5=较强
+value.VIGNETTE_STRENGTH.2.0=很强
+value.shadowMapResolution.512=512（很低）
+value.shadowMapResolution.1024=1024（默认）
+value.shadowMapResolution.2048=2048（高）
+value.shadowMapResolution.4096=4096（很高）
+
+suffix.shadowDistance=
+
+screen.VISUALS=画面
+screen.LIGHTS=光源
+screen.SHADOWS=阴影
+screen.TERRAIN=地形
+screen.FIXES=兼容性
+screen.POST=后处理
+
+option.EXPOSURE=曝光
+option.EXPOSURE.comment=在色调映射之前放大的线性亮度。比映射之后再调亮度更自然：高光会平滑压缩而不是直接死白。
+option.POST_CONTRAST=对比度
+option.POST_SATURATION=饱和度
+option.POST_VIBRANCE=自然饱和度
+option.POST_VIBRANCE.comment=只提升低饱和区域的颜色，肤色的变化比普通饱和度小。1.0 = 关闭。
+option.SHARPEN=锐化
+option.POST_SHARPEN=锐化强度
+option.POST_SHARPEN.comment=用 4 个邻域采样做反锐化掩模。强度为 0 时没有效果，仅 SHARPEN 关闭时可以省掉这 4 次采样。
+
+profile.comment=低：关闭植物摆动，最低阴影质量。中：原始观感。高：更高阴影和体积光质量。电影感：强光晕与暗角，最高阴影质量。
+
+option.PACK_INFO=关于
+option.PACK_INFO.comment=光影包：[高版本优化] CHF6 Lite v1.0（Chocapic13's Shaders Edit）| 原包作者：Chocapic13（Chocapic13' Shaders · V6 Lite）| Bilibili @有点菜的周某 uid: 660771433 | 有Bug是很正常的事…… | 遵循 Chocapic13 分享规则：保留版权头、非盈利、明确署名 | 参考致谢：MakeUp Ultra Fast（参考blockID，LGPL-3.0）
