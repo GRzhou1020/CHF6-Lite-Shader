@@ -1,6 +1,24 @@
+================================================================================
+NOTICE FOR THIS EDIT
+================================================================================
+
+Pack       : CHF6 Lite
+Based on   : Chocapic13' Shaders - V6 Lite
+Author     : Bilibili @有点菜的周某  (uid: 660771433)
+Original   : Chocapic13
+
+The rules above are reproduced unchanged.  This pack does not add, remove or
+relax any of them.  If this document ever disagrees with the copy of the rules
+inside the shader files (shaders/final.fsh), the copy inside final.fsh wins.
+
+Third-party credits:
+  - MakeUp Ultra Fast (LGPL-3.0) - the block ID classification used for the
+    vegetation sway groups was inspired by its block.properties.
+
+=================================================================================
+
 CHOCAPIC13 SHARING AND MODIFICATION RULES
 (verbatim copy - do not edit)
-
 
 !! DO NOT REMOVE !! !! DO NOT REMOVE !!
 
@@ -41,21 +59,3 @@ Minecraft website:
 
 If you are not sure about what you are allowed to do or not, PM Chocapic13 on http://www.minecraftforum.net/
 Not respecting these rules can and will result varying a request of thread/download shutdown to the host/administrator, with or without warning. Intellectual property stealing is punished by law.
-
-
-================================================================================
-NOTICE FOR THIS EDIT / 本修改版的说明（不属于规则本身，仅为说明）
-================================================================================
-
-Pack       : [高版本优化] CHF6 Lite v1.0 (Chocapic13's Shaders Edit)
-Based on   : Chocapic13' Shaders - V6 Lite
-Author     : Bilibili @有点菜的周某  (uid: 660771433)
-Original   : Chocapic13
-
-The rules above are reproduced unchanged.  This pack does not add, remove or
-relax any of them.  If this document ever disagrees with the copy of the rules
-inside the shader files (shaders/final.fsh), the copy inside final.fsh wins.
-
-Third-party credits:
-  - MakeUp Ultra Fast (LGPL-3.0) - the block ID classification used for the
-    vegetation sway groups was inspired by its block.properties.
