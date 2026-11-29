@@ -1,118 +1,86 @@
-# [高版本优化] CHF6 Lite v1.0 (Chocapic13's Shaders Edit)
+# [High Version Optimised] CHF6 Lite v1.0 (Chocapic13's Shaders Edit)
 
-> 基于 **Chocapic13' Shaders V6 Lite** 的优化与重构版本。
 > An optimised, reworked build of **Chocapic13' Shaders V6 Lite**.
 
 ---
 
-## 中文
+## About
 
-### 简介
+Keeps the original V6 Lite look, rewrites how the rendering pipeline is organised,
+and turns previously hard-coded constants into adjustable options.
+Made for players who want "the original Lite feel + usability on modern versions +
+a handful of tweakable options".
 
-保留 V6 Lite 的原版观感，重写了渲染管线的组织方式，并把原本写死的常量整理成可调选项。
-适合想要「原版 Lite 的味道 + 现代版本可用性 + 少量可调项」的玩家。
+## Features
 
-### 主要特性
-
-| 特性 | 说明 |
+| Feature | Details |
 |---|---|
-| 观感 | 保留 Chocapic13 V6 Lite 的原始色调与光照风格 |
-| 代码结构 | gbuffer 实现收敛到 lib/，各 program 只做薄封装，便于维护 |
-| 体积光 | 质量 / 长度 / 强度三项可调，光束会被**云层遮挡** |
-| 镜头光晕 | 遮挡判定改为 9 点采样，太阳被遮挡时**平滑渐隐**并缩小，不再闪烁 |
-| 太阳光晕 | 独立强度选项，随遮挡变化 |
-| 水下 | 水下雾浓度、水下环境光可调 |
-| 光源颜色 | 方块光源与手持光源均可用 **RGB 三通道**分别调节 |
-| 预设 | 低 / 中 / 高 / 电影感 四档一键切换 |
-| 本地化 | 完整简体中文 + 英文，含每项说明的悬停提示 |
-| 兼容 | 下界（world-1）与末地（world1）有独立简化管线 |
+| Look | Original Chocapic13 V6 Lite colour grading and lighting preserved |
+| Code structure | gbuffer implementation consolidated into `lib/`; each program is a thin wrapper, easier to maintain |
+| Volumetric light | Quality / length / strength are adjustable; shafts are **occluded by clouds** |
+| Lens flare | Occlusion changed to a 9-tap average, so the flare **fades and shrinks smoothly** as the sun is covered instead of flickering |
+| Sun glow | Has its own strength option and reacts to occlusion |
+| Underwater | Underwater fog density and underwater ambient are adjustable |
+| Light colour | Block light and held light can each be tuned on **three RGB channels** |
+| Presets | One-click switching between Low / Medium / High / Cinematic |
+| Localisation | Full Simplified Chinese + English, with a tooltip for every option |
+| Dimensions | Separate simplified pipelines for the Nether (`world-1`) and the End (`world1`) |
 
-### 环境需求
+## Requirements
 
-| 项目 | 要求 |
+| Item | Requirement |
 |---|---|
-| 光影加载器 | **Iris**（推荐）或 OptiFine |
-| 已测试 | Minecraft **26.3** + Iris **1.11.7** + Sodium |
-| 未测试 | 更早的版本、OptiFine 全版本 |
+| Shader loader | **Iris** (recommended) or OptiFine |
+| Tested | Minecraft **26.3** + Iris **1.11.7** + Sodium |
+| Untested | Older versions, OptiFine (all versions) |
 
-### 安装
+## Install
 
-1. 安装 Iris（Fabric 或 NeoForge）
-2. 把 zip 放进 .minecraft/shaderpacks/
-3. 游戏内：**选项 → 视频设置 → 光影包**，选择本包
+1. Install Iris (Fabric or NeoForge)
+2. Drop the zip into `.minecraft/shaderpacks/`
+3. In game: **Options → Video Settings → Shader Packs**, then select this pack
 
-### 设置界面
+## Settings screen
 
-| 页面 | 内容 |
+| Page | Contents |
 |---|---|
-| 关于 | 作者、来源与授权说明（悬停查看） |
-| 画面 | 基础环境光、水下环境光、水下雾浓度、太阳光晕、体积光（质量/长度/强度）、附魔光效强度、镜头光晕（开关/强度）、暗角（开关/强度） |
-| 光源 | 方块光源（亮度 + 红/绿/蓝）、手持光源（亮度 + 红/绿/蓝） |
-| 阴影 | 阴影分辨率、阴影距离（按区块，4~16 区块） |
-| 后处理 | 曝光、对比度、饱和度、自然饱和度、锐化（开关/强度） |
-| 地形 | 植被摆动 |
-| 兼容性 | 水下 FOV 修正（仅旧版本需要） |
+| About | Author, origin and licence information (hover to read) |
+| Visuals | Base ambient, underwater ambient, underwater fog density, sun glow, volumetric light (quality / length / strength), glint strength, lens flare (toggle / strength), vignette (toggle / strength) |
+| Lights | Block light (brightness + red / green / blue), held light (brightness + red / green / blue) |
+| Shadows | Shadow resolution, shadow distance (in chunks, 4–16) |
+| Post | Exposure, contrast, saturation, vibrance, sharpen (toggle / strength) |
+| Terrain | Vegetation sway |
+| Compatibility | Underwater FOV fix (only needed on old versions) |
 
-### 预设
+## Presets
 
-| 预设 | 植被摆动 | 体积光 | 阴影 | 其他 |
+| Preset | Sway | Volumetric light | Shadows | Other |
 |---|---|---|---|---|
-| 低 | 关 | 质量低 | 512 / 4 区块 | 镜头光晕关 |
-| 中 | 开 | 质量中 | 1024 / 8 区块 | 原始观感 |
-| 高 | 开 | 质量高 | 2048 / 16 区块 | — |
-| 电影感 | 开 | 质量高、长光束 | 4096 / 16 区块 | 强光晕、强暗角、曝光 1.5 |
+| Low | Off | Low quality | 512 / 4 chunks | Lens flare off |
+| Medium | On | Medium quality | 1024 / 8 chunks | Original look |
+| High | On | High quality | 2048 / 16 chunks | — |
+| Cinematic | On | High quality, long shafts | 4096 / 16 chunks | Strong flare, strong vignette, exposure 1.5 |
 
-### 性能建议
+## Performance tips
 
-- 显存紧张时优先降 **阴影分辨率**，其次降 **阴影距离**
-- 「体积光质量=高」约为中档的 7 倍开销
-- 关闭 **镜头光晕** 可省约 50 次三角函数运算/像素
-- 关闭 **锐化** 可省 4 次邻域采样
+- Short on VRAM? Lower **shadow resolution** first, then **shadow distance**
+- "Volumetric light quality = High" costs roughly 7× the medium setting
+- Turning **lens flare** off saves about 50 transcendental operations per pixel
+- Turning **sharpen** off saves 4 neighbour taps
 
-### 已知问题
+## Known issues
 
-- 快速反复重载光影可能导致 GPU 掉驱动（与本包无关，是重载频率问题）
-- 仅在 26.3 上完整验证
-
----
-
-## English
-
-### About
-
-Keeps the original V6 Lite look, reorganises the pipeline and turns hard-coded
-constants into adjustable options.
-
-### Features
-
-- Original Chocapic13 V6 Lite colour and lighting
-- Shared gbuffer implementation in lib/, thin per-program wrappers
-- Volumetric light: quality / length / strength, **occluded by clouds**
-- Lens flare: 9-tap occlusion, fades and shrinks smoothly instead of flickering
-- Sun glow with its own strength option, reacts to occlusion
-- Underwater fog density and ambient
-- RGB light colour for block light and held light
-- Four presets: Low / Medium / High / Cinematic
-- Full Simplified Chinese and English localisation with tooltips
-
-### Requirements
-
-- **Iris** (recommended) or OptiFine
-- Tested on Minecraft **26.3** + Iris **1.11.7** + Sodium
-
-### Install
-
-1. Install Iris
-2. Drop the zip into .minecraft/shaderpacks/
-3. Options → Video Settings → Shader Packs
+- Reloading shaders rapidly over and over can knock the GPU driver out
+  (not caused by this pack — it is the reload rate)
+- Only fully verified on 26.3
 
 ---
 
-## License / 授权
+## License
 
 This pack is a modified version of Chocapic13' Shaders and follows the author's
 rules **verbatim**. The full text is reproduced below and is also shipped as
-LICENSE.txt inside the pack.
+`LICENSE.txt` inside the pack.
 
 !! DO NOT REMOVE !! !! DO NOT REMOVE !!
 
@@ -156,10 +124,10 @@ Not respecting these rules can and will result varying a request of thread/downl
 
 ---
 
-## Credits / 致谢
+## Credits
 
-| 项目 | 说明 |
+| Item | Notes |
 |---|---|
-| **Chocapic13** | 原始光影 Chocapic13' Shaders V6 Lite，本包的基础 |
-| **MakeUp Ultra Fast** (LGPL-3.0) | 方块 ID 分类思路（用于植被摆动分组）参考了其 Block.properties |
-| Iris / Sodium | 加载器与渲染优化 |
+| **Chocapic13** | Original Chocapic13' Shaders V6 Lite, the base of this pack |
+| **MakeUp Ultra Fast** (LGPL-3.0) | Block ID classification ideas (used for the vegetation sway groups) were inspired by its `block.properties` |
+| Iris / Sodium | Loader and rendering optimisation |
