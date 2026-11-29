@@ -1,4 +1,4 @@
-# CHF6 Lite v1.0 (Chocapic13's Shaders Edit)
+# CHF6 Lite (Chocapic13's Shaders Edit)
 
 > An optimised, reworked build of **Chocapic13' Shaders V6 Lite**.
 
